@@ -244,56 +244,6 @@ class IdamHelper extends Helper {
         });
     }
 
-    createPolicyForApplicationMfaTest(name, redirectUri, api_auth_token) {
-        const data = {
-            "name": name,
-            "active": true,
-            "applicationName": "HmctsPolicySet",
-            "resourceTypeUuid": "HmctsUrlResourceType",
-            "resources": [
-                `${redirectUri}`
-            ],
-            "actionValues": {},
-            "resourceAttributes": [
-                {
-                    "type": "Static",
-                    "propertyName": "mfaRequired",
-                    "propertyValues": [
-                        "true"
-                    ]
-                }
-            ],
-            "subject": {
-                "type": "AuthenticatedUsers"
-            }
-        };
-        return fetch(`${TestData.IDAM_API}/api/v1/policies`, {
-            agent: agent,
-            method: 'POST',
-            body: JSON.stringify(data),
-            headers: {'Content-Type': 'application/json', 'Authorization': 'AdminApiAuthToken ' + api_auth_token},
-        }).then(res => {
-            console.log("CreateMFAPOLICY Response status code:", res.status);
-            return res.json();
-        })
-            .catch(err => {
-                console.error("Fetch error:", err); // Log any fetch errors
-                throw err; // Re-throw the error to propagate it to the caller
-            });
-
-    }
-
-
-    deletePolicy(name, api_auth_token) {
-        return fetch(`${TestData.IDAM_API}/api/v1/policies/${name}`, {
-            agent: agent,
-            method: 'DELETE',
-            headers: {'Content-Type': 'application/json', 'Authorization': 'AdminApiAuthToken ' + api_auth_token},
-        })
-            .then(res => res.json())
-            .catch(err => err);
-    }
-
 // Commenting for future ref.
 //    async getEmailFromNotify(searchEmail) {
 //        let notificationsResponse = await notifyClient.getNotifications("email", null);
