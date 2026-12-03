@@ -6,7 +6,6 @@ import lombok.Data;
 
 import java.util.List;
 import java.util.Set;
-import java.util.regex.Pattern;
 
 @ConfigurationProperties(prefix = "strategic")
 @Data
@@ -14,7 +13,6 @@ public class StrategicConfigurationProperties {
 
     private ServiceConfigurationProperties service;
     private EndpointConfigurationProperties endpoint;
-    private Policies policies;
     private Session session;
     private Language language;
 
@@ -44,13 +42,6 @@ public class StrategicConfigurationProperties {
         private String details;
         private String services;
         private String health;
-        private String evaluatePolicies;
-    }
-
-    @Data
-    public static class Policies {
-        private String applicationName;
-        private Pattern privateIpsFilterPattern;
     }
 
     @Data

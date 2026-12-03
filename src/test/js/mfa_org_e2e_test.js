@@ -29,7 +29,6 @@ let professionalUserMFARequiredFirstName;
 let mfaTurnedOnService;
 let mfaTurnedOffService;
 
-let mfaApplicationPolicyName;
 let professionalRoleName;
 
 BeforeSuite(async ({ I }) => {

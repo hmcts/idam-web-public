@@ -17,7 +17,6 @@ const serviceClientSecret = randomData.getRandomClientSecret();
 let testingToken;
 let mfaTurnedOnServiceRole;
 let mfaTurnedOffServiceRole;
-let mfaApplicationPolicyName;
 let mfaTurnedOnService1;
 let mfaTurnedOffService1;
 let mfaTurnedOnService2;
