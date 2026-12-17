@@ -7,6 +7,8 @@ const MAX_NOTIFY_PAGES = 3;  //max notify results pages to search
 const MAX_RETRIES = 5;  //max retries on each notify results page
 const {runAccessibility} = require('./accessibility/runner');
 const testConfig = require('../config/test_data.js');
+const HttpsProxyAgent = require("https-proxy-agent");
+const Https = require("https");
 
 let agentToUse;
 if (process.env.PROXY_SERVER) {
@@ -23,6 +25,16 @@ if (process.env.PROXY_SERVER) {
     });
 }
 const agent = agentToUse;
+
+let webPublicAgentToUse;
+if (TestData.WEB_PUBLIC_URL.startsWith("https://")) {
+    console.log('using real agent');
+    const Https = require('https');
+    webPublicAgentToUse = new Https.Agent({
+        rejectUnauthorized: false
+    });
+}
+const webPublicAgent = webPublicAgentToUse;
 
 let notifyClient;
 const NotifyClient = require('notifications-node-client').NotifyClient;
@@ -129,7 +141,7 @@ class IdamHelper extends Helper {
 
     getWebPublicOidcAuthorize(serviceName, serviceRedirect, oauth2Scope, nonce, cookie) {
         return fetch(`${TestData.WEB_PUBLIC_URL}/o/authorize?redirect_uri=${serviceRedirect}&client_id=${serviceName}&state=44p4OfI5CXbdvMTpRYWfleNWIYm6qz0qNDgMOm2qgpU&nonce=${nonce}&response_type=code&scope=${oauth2Scope}&prompt=`, {
-            agent: agent,
+            agent: webPublicAgent,
             method: 'GET',
             headers: {'Cookie': `Idam.Session=${cookie}`},
             redirect: 'manual'
@@ -148,7 +160,7 @@ class IdamHelper extends Helper {
 
     getWebPublicOidcAuthorizeWithLoginRequired(serviceName, serviceRedirect, oauth2Scope, nonce, cookie) {
         return fetch(`${TestData.WEB_PUBLIC_URL}/o/authorize?redirect_uri=${serviceRedirect}&client_id=${serviceName}&state=44p4OfI5CXbdvMTpRYWfleNWIYm6qz0qNDgMOm2qgpU&nonce=${nonce}&response_type=code&scope=${oauth2Scope}&prompt=login`, {
-            agent: agent,
+            agent: webPublicAgent,
             method: 'GET',
             headers: {'Cookie': `Idam.Session=${cookie}`},
             redirect: 'manual'
@@ -655,7 +667,7 @@ class IdamHelper extends Helper {
 
     getWebpublicOidcUserInfo(accessToken) {
         return fetch(`${TestData.WEB_PUBLIC_URL}/o/userinfo`, {
-            agent: agent,
+            agent: webPublicAgent,
             method: 'GET',
             headers: {
                 'Authorization': 'Bearer ' + accessToken
@@ -797,7 +809,7 @@ class IdamHelper extends Helper {
 
     async getDynatraceMonitorResponseStatus() {
         return fetch(`${TestData.WEB_PUBLIC_URL}/rb_bf24054dsx`, {
-            agent: agent,
+            agent: webPublicAgent,
             method: 'POST'
         }).then(response => {
             return response.status;
