@@ -62,11 +62,11 @@ public class IdamWebMvcConfiguration implements WebMvcConfigurer {
     }
 
     @Bean
-    public LocaleResolver localeResolver() {
+    public LocaleResolver localeResolver(@Value("${authentication.secureCookie}") boolean useSecureCookie) {
         final CookieLocaleResolver localeResolver = new CookieLocaleResolver();
         localeResolver.setCookieName(IDAM_LOCALES_COOKIE_NAME);
         localeResolver.setCookieMaxAge(COOKIE_MAX_AGE_SECONDS);
-        localeResolver.setCookieSecure(true);
+        localeResolver.setCookieSecure(useSecureCookie);
         localeResolver.setCookieHttpOnly(true);
         return localeResolver;
     }
