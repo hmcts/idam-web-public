@@ -51,8 +51,7 @@ Scenario('@functional @moj As an Justice.gov.uk user, I can login into idam thro
     I.startRedirectRequestTracking();
     I.clickWithWait('Sign in');
 
-    if (TestData.WEB_PUBLIC_URL.includes("-pr-") || TestData.WEB_PUBLIC_URL.includes("staging")
-        || TestData.WEB_PUBLIC_URL.includes("internal")) {
+    if (TestData.WEB_PUBLIC_URL.includes("-pr-") || TestData.WEB_PUBLIC_URL.includes("staging")) {
             I.say('skipping further steps in this environment');
     } else {
         const {redirectUrl, code} = await I.waitForRedirectWithCodeTo(TestData.SERVICE_REDIRECT_URI);
@@ -95,8 +94,7 @@ Scenario('@functional @moj As an Justice.gov.uk user, I should be able to login 
     I.startRedirectRequestTracking();
     I.clickWithWait('Sign in');
 
-    if (TestData.WEB_PUBLIC_URL.includes("-pr-") || TestData.WEB_PUBLIC_URL.includes("staging")
-        || TestData.WEB_PUBLIC_URL.includes("internal")) {
+    if (TestData.WEB_PUBLIC_URL.includes("-pr-") || TestData.WEB_PUBLIC_URL.includes("staging")) {
             I.say('skipping further steps in this environment');
     } else {
         const {code} = await I.waitForRedirectWithCodeTo(TestData.SERVICE_REDIRECT_URI);
@@ -134,8 +132,7 @@ Scenario('@functional @moj As a Justice.gov.uk user, I should be redirected to M
     I.startRedirectRequestTracking();
     I.clickWithWait('Sign in');
 
-    if (TestData.WEB_PUBLIC_URL.includes("-pr-") || TestData.WEB_PUBLIC_URL.includes("staging")
-        || TestData.WEB_PUBLIC_URL.includes("internal")) {
+    if (TestData.WEB_PUBLIC_URL.includes("-pr-") || TestData.WEB_PUBLIC_URL.includes("staging")) {
             I.say('skipping further steps in this environment');
     } else {
         await I.waitForRedirectWithCodeTo(TestData.SERVICE_REDIRECT_URI);
@@ -164,8 +161,7 @@ Scenario('@functional @moj As a Justice.gov.uk user, I should be able to SSO eve
     I.startRedirectRequestTracking();
     I.clickWithWait('Sign in');
 
-    if (TestData.WEB_PUBLIC_URL.includes("-pr-") || TestData.WEB_PUBLIC_URL.includes("staging")
-        || TestData.WEB_PUBLIC_URL.includes("internal")) {
+    if (TestData.WEB_PUBLIC_URL.includes("-pr-") || TestData.WEB_PUBLIC_URL.includes("staging")) {
             I.say('skipping further steps in this environment');
     } else {
         await I.waitForRedirectWithCodeTo(TestData.SERVICE_REDIRECT_URI);

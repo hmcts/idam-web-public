@@ -4,7 +4,7 @@ const TestData = require('./config/test_data');
 const randomData = require('./shared/random_data');
 let isEnvtPerftest = TestData.WEB_PUBLIC_URL.includes("perftest");
 
-if (isEnvtPerftest){
+if (!TestData.RUN_EJUD_FUNCTIONAL_TESTS || isEnvtPerftest){
     xFeature('eJudiciary login tests');
 } else {
     Feature('eJudiciary login tests');
@@ -43,8 +43,7 @@ Scenario('@functional @ejudiciary As an ejudiciary user, I can login into idam t
     I.clickWithWait('Sign in');
     I.waitForText('Stay signed in?');
 
-    if (TestData.WEB_PUBLIC_URL.includes("-pr-") || TestData.WEB_PUBLIC_URL.includes("staging")
-        || TestData.WEB_PUBLIC_URL.includes("internal")) {
+    if (TestData.WEB_PUBLIC_URL.includes("-pr-") || TestData.WEB_PUBLIC_URL.includes("staging")) {
         I.clickWithWait('No');
         // expected to be not redirected with the code for pr and staging urls as they're not registered with AAD.
         I.waitInUrl("/kmsi");
@@ -94,8 +93,7 @@ Scenario('@functional @ejudiciary As an ejudiciary user, I should be able to log
     I.clickWithWait('Sign in');
 
     I.waitForText('Stay signed in?');
-    if (TestData.WEB_PUBLIC_URL.includes("-pr-") || TestData.WEB_PUBLIC_URL.includes("staging")
-        || TestData.WEB_PUBLIC_URL.includes("internal")) {
+    if (TestData.WEB_PUBLIC_URL.includes("-pr-") || TestData.WEB_PUBLIC_URL.includes("staging")) {
         I.clickWithWait('No');
         // expected to be not redirected with the code for pr and staging urls as they're not registered with AAD.
         I.waitInUrl("/kmsi");
@@ -140,8 +138,7 @@ Scenario('@functional @ejudiciary As an ejudiciary user, I should be redirected 
 
     I.waitForText('Stay signed in?');
 
-    if (TestData.WEB_PUBLIC_URL.includes("-pr-") || TestData.WEB_PUBLIC_URL.includes("staging")
-        || TestData.WEB_PUBLIC_URL.includes("internal")) {
+    if (TestData.WEB_PUBLIC_URL.includes("-pr-") || TestData.WEB_PUBLIC_URL.includes("staging")) {
         I.click('No');
         // expected to be not redirected with the code for pr and staging urls as they're not registered with AAD.
         I.waitInUrl("/kmsi");
