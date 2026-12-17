@@ -35,7 +35,17 @@ public class IdamUiCookieFilterTest {
 
     @Before
     public void setUp() {
-        filter = new IdamUiCookieFilter();
+        filter = new IdamUiCookieFilter(true);
+    }
+
+    @Test
+    public void doFilter_shouldOmitSecureFlagWhenDisabled() throws ServletException, IOException {
+        ArgumentCaptor<Cookie> cookieCaptor = ArgumentCaptor.forClass(Cookie.class);
+
+        new IdamUiCookieFilter(false).doFilter(httpRequest, httpResponse, filterChain);
+
+        verify(httpResponse).addCookie(cookieCaptor.capture());
+        assertFalse(cookieCaptor.getValue().getSecure());
     }
 
     @Test

@@ -19,6 +19,12 @@ public class IdamUiCookieFilter implements Filter {
     public static final String COOKIE_NAME = "Idam.UI";
     public static final String COOKIE_VALUE = "classic";
 
+    private final boolean useSecureCookie;
+
+    public IdamUiCookieFilter(boolean useSecureCookie) {
+        this.useSecureCookie = useSecureCookie;
+    }
+
     @Override
     public void init(FilterConfig filterConfig) throws ServletException {
         // no-op
@@ -38,7 +44,7 @@ public class IdamUiCookieFilter implements Filter {
     private void addUiModeCookie(HttpServletResponse response) {
         Cookie cookie = new Cookie(COOKIE_NAME, COOKIE_VALUE);
         cookie.setPath("/");
-        cookie.setSecure(true);
+        cookie.setSecure(useSecureCookie);
         cookie.setHttpOnly(true);
         // Session cookie by default (maxAge -1)
         cookie.setMaxAge(-1);
