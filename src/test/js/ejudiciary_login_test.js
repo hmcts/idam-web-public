@@ -4,7 +4,7 @@ const TestData = require('./config/test_data');
 const randomData = require('./shared/random_data');
 let isEnvtPerftest = TestData.WEB_PUBLIC_URL.includes("perftest");
 
-if (isEnvtPerftest){
+if (!TestData.RUN_EJUD_FUNCTIONAL_TESTS || isEnvtPerftest){
     xFeature('eJudiciary login tests');
 } else {
     Feature('eJudiciary login tests');
