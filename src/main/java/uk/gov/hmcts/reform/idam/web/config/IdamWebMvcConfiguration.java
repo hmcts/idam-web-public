@@ -62,11 +62,11 @@ public class IdamWebMvcConfiguration implements WebMvcConfigurer {
     }
 
     @Bean
-    public LocaleResolver localeResolver() {
+    public LocaleResolver localeResolver(@Value("${authentication.secureCookie}") boolean useSecureCookie) {
         final CookieLocaleResolver localeResolver = new CookieLocaleResolver();
         localeResolver.setCookieName(IDAM_LOCALES_COOKIE_NAME);
         localeResolver.setCookieMaxAge(COOKIE_MAX_AGE_SECONDS);
-        localeResolver.setCookieSecure(true);
+        localeResolver.setCookieSecure(useSecureCookie);
         localeResolver.setCookieHttpOnly(true);
         return localeResolver;
     }
@@ -119,9 +119,11 @@ public class IdamWebMvcConfiguration implements WebMvcConfigurer {
     }
 
     @Bean
-    public FilterRegistrationBean<IdamUiCookieFilter> uiModeCookieFilterRegistration() {
+    public FilterRegistrationBean<IdamUiCookieFilter> uiModeCookieFilterRegistration(
+        @Value("${authentication.secureCookie}") boolean useSecureCookie
+    ) {
         FilterRegistrationBean<IdamUiCookieFilter> registration = new FilterRegistrationBean<>();
-        registration.setFilter(new IdamUiCookieFilter());
+        registration.setFilter(new IdamUiCookieFilter(useSecureCookie));
         registration.addUrlPatterns("/*");
         registration.setDispatcherTypes(DispatcherType.REQUEST, DispatcherType.ERROR);
         registration.setOrder(1); // ensure it runs before other filters
