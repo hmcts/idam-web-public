@@ -7,8 +7,6 @@ const MAX_NOTIFY_PAGES = 3;  //max notify results pages to search
 const MAX_RETRIES = 5;  //max retries on each notify results page
 const {runAccessibility} = require('./accessibility/runner');
 const testConfig = require('../config/test_data.js');
-const HttpsProxyAgent = require("https-proxy-agent");
-const Https = require("https");
 
 let agentToUse;
 if (process.env.PROXY_SERVER) {
